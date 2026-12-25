@@ -1,0 +1,43 @@
+HAUSHALT AUF PC UND IPAD: EINRICHTUNG SCHRITT FÜR SCHRITT
+Rechne mit etwas Zeit am PC. Du brauchst dein GitHub-Konto, dein privates Microsoft-Konto und einmal Telefon und Karte.
+
+A. Vorbereiten (PC)
+ 1. OneDrive am PC öffnen, Persönlichen Tresor entsperren.
+ 2. Haushalt-Daten.json im Tresor kopieren und die Kopie behalten, bis alles läuft.
+
+B. Programm ins Netz stellen (PC, GitHub). Es enthält keine Daten von dir.
+ 3. Haushalt-Web.zip entpacken.
+ 4. Auf github.com ein neues Repository anlegen, Name haushalt, Public.
+ 5. Alle entpackten Dateien hochladen (Add file, Upload files, Commit changes). Keine eigenen Daten hochladen.
+ 6. Settings, Pages, Source: Deploy from a branch, Branch: main, Ordner / (root), Save.
+ 7. Nach kurzer Zeit steht dort die Adresse, zum Beispiel https://NAME.github.io/haushalt/ . Kopieren.
+
+C. Programm bei Microsoft registrieren (PC, einmalig)
+ 8. https://azure.microsoft.com/free öffnen und mit deinem privaten Microsoft-Konto ein kostenloses Azure-Konto anlegen.
+    Telefon und Karte dienen der Prüfung. Keine Dienste buchen.
+ 9. https://entra.microsoft.com öffnen, gleiches Konto. Entra ID, App registrations, New registration.
+10. Name: Haushalt. Supported account types: Personal accounts only. Register.
+11. Auf der Übersicht die "Application (client) ID" kopieren.
+12. Links Authentication, Add Redirect URI, Single-page application.
+    Genau die Adresse aus Schritt 7 eintragen, mit Schrägstrich am Ende. Configure.
+
+D. ID eintragen (PC, GitHub)
+13. Im Repository konfig.js öffnen, Stift-Symbol, ID zwischen die Anführungszeichen setzen: clientId: 'deine-ID'. Commit changes.
+
+E. Erster Start am PC (Edge oder Chrome)
+14. Adresse aus Schritt 7 öffnen, Bei Microsoft anmelden, Zugriff auf den eigenen App-Ordner erlauben.
+15. Haushalt-Daten.json aus dem Tresor wählen, bisheriges Programm-Passwort eingeben.
+16. Bearbeiten, Verträge, Ordner verbinden: den Ordner im Tresor wählen, in dem deine Verträge liegen.
+    Das Programm verschlüsselt die verwendeten Dokumente und legt sie in OneDrive ab. Warten, bis "x von x Dokumenten" steht.
+17. Sperren, dann "Startknopf auf dem Desktop einrichten".
+
+F. iPad
+18. Adresse aus Schritt 7 in Safari öffnen. Teilen, Zum Home-Bildschirm.
+19. Das neue Symbol öffnen, bei Microsoft anmelden, Programm-Passwort eingeben.
+
+G. Absichern
+20. Unter https://account.microsoft.com/security die Prüfung in zwei Schritten einschalten.
+21. Programm-Passwort: lang und nirgends sonst verwendet. Ändern unter Einstellungen, Sicherheit.
+
+Danach nur noch mit dieser Ausgabe arbeiten. Deine PDF bleiben im Tresor, neue legst du wie bisher dort ab und nimmst sie am PC auf.
+Neue Programmversion: auf GitHub alle Dateien ausser konfig.js ersetzen.

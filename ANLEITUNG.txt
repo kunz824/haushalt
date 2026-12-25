@@ -25,19 +25,29 @@ D. ID eintragen (PC, GitHub)
 13. Im Repository konfig.js öffnen, Stift-Symbol, ID zwischen die Anführungszeichen setzen: clientId: 'deine-ID'. Commit changes.
 
 E. Erster Start am PC (Edge oder Chrome)
-14. Adresse aus Schritt 7 öffnen, Bei Microsoft anmelden, Zugriff auf den eigenen App-Ordner erlauben.
-15. Haushalt-Daten.json aus dem Tresor wählen, bisheriges Programm-Passwort eingeben.
-16. Bearbeiten, Verträge, Ordner verbinden: den Ordner im Tresor wählen, in dem deine Verträge liegen.
-    Das Programm verschlüsselt die verwendeten Dokumente und legt sie in OneDrive ab. Warten, bis "x von x Dokumenten" steht.
-17. Sperren, dann "Startknopf auf dem Desktop einrichten".
+14. Tresor entsperren, dann die Adresse aus Schritt 7 öffnen. Du siehst einen dieser Bildschirme:
+    "Mit Microsoft verbinden": Die ID fehlt noch. Einfügen, Weiter.
+    "Bei Microsoft anmelden": Knopf drücken, anmelden, Zugriff erlauben.
+    "Daten nach OneDrive übernehmen": Haushalt-Daten.json aus dem Tresor wählen, dann bisheriges Passwort eingeben.
+15. Im Dashboard steht oben die Karte "Einrichtung". Sie zeigt mit Haken, was erledigt ist, und hat für den Rest je einen Knopf:
+    Bisherige Daten übernehmen     falls das Dashboard leer ist
+    Dokumente bereitstellen        "Ordner im Tresor wählen", warten bis der Haken erscheint
+    Startknopf auf dem Desktop     "Einrichten" oder über das Menü des Browsers
+16. Noch keine Verträge erfasst? Bearbeiten, Verträge, Einlesen: Vorschläge prüfen und übernehmen.
 
-F. iPad
-18. Adresse aus Schritt 7 in Safari öffnen. Teilen, Zum Home-Bildschirm.
-19. Das neue Symbol öffnen, bei Microsoft anmelden, Programm-Passwort eingeben.
+F. iPad (erst wenn am PC alles einen Haken hat)
+17. Adresse aus Schritt 7 in Safari öffnen. Teilen, Zum Home-Bildschirm.
+18. Das neue Symbol öffnen, bei Microsoft anmelden, Programm-Passwort eingeben.
+    Dafür muss die ID in konfig.js stehen (Schritt 13).
 
 G. Absichern
-20. Unter https://account.microsoft.com/security die Prüfung in zwei Schritten einschalten.
-21. Programm-Passwort: lang und nirgends sonst verwendet. Ändern unter Einstellungen, Sicherheit.
+19. Unter https://account.microsoft.com/security die Prüfung in zwei Schritten einschalten.
+20. Programm-Passwort: lang und nirgends sonst verwendet. Ändern unter Einstellungen, Sicherheit.
 
 Danach nur noch mit dieser Ausgabe arbeiten. Deine PDF bleiben im Tresor, neue legst du wie bisher dort ab und nimmst sie am PC auf.
 Neue Programmversion: auf GitHub alle Dateien ausser konfig.js ersetzen.
+
+Wenn Microsoft einen Fehler zeigt
+ AADSTS50011        Die Redirect URI stimmt nicht genau. Adresse aus Schritt 7 mit Schrägstrich am Ende eintragen.
+ AADSTS700016       Die ID ist falsch. Schritt 11 wiederholen.
+ unauthorized_client  Der Kontotyp stimmt nicht. Es muss "Personal accounts only" sein.

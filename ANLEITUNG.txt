@@ -18,8 +18,9 @@ C. Programm bei Microsoft registrieren (PC, einmalig)
  9. https://entra.microsoft.com öffnen, gleiches Konto. Entra ID, App registrations, New registration.
 10. Name: Haushalt. Supported account types: Personal accounts only. Register.
 11. Auf der Übersicht die "Application (client) ID" kopieren.
-12. Links Authentication, Add Redirect URI, Single-page application.
+12. Links Authentication, Add Redirect URI. WICHTIG: Kachel "Single-page application" wählen, NICHT "Web".
     Genau die Adresse aus Schritt 7 eintragen, mit Schrägstrich am Ende. Configure.
+    Steht die Adresse schon unter "Web", dort löschen und speichern.
 
 D. ID eintragen (PC, GitHub)
 13. Im Repository konfig.js öffnen, Stift-Symbol, ID zwischen die Anführungszeichen setzen: clientId: 'deine-ID'. Commit changes.
@@ -28,12 +29,16 @@ E. Erster Start am PC (Edge oder Chrome)
 14. Tresor entsperren, dann die Adresse aus Schritt 7 öffnen. Du siehst einen dieser Bildschirme:
     "Mit Microsoft verbinden": Die ID fehlt noch. Einfügen, Weiter.
     "Bei Microsoft anmelden": Knopf drücken, anmelden, Zugriff erlauben.
+    "Zuerst den Tresor öffnen": "Ordner im Tresor wählen", am besten den obersten Ordner mit allen Dokumenten.
+                              Das Programm merkt ihn sich. Unterordner gehören dazu.
     "Daten nach OneDrive übernehmen": Haushalt-Daten.json aus dem Tresor wählen, dann bisheriges Passwort eingeben.
 15. Im Dashboard steht oben die Karte "Einrichtung". Sie zeigt mit Haken, was erledigt ist, und hat für den Rest je einen Knopf:
     Bisherige Daten übernehmen     falls das Dashboard leer ist
-    Dokumente bereitstellen        "Ordner im Tresor wählen", warten bis der Haken erscheint
+    Dokumente bereitstellen        läuft von selbst mit dem Ordner aus Schritt 14, warten bis der Haken erscheint
+                                   Fehlt etwas: "Weiteren Ordner wählen"
     Startknopf auf dem Desktop     "Einrichten" oder über das Menü des Browsers
-16. Noch keine Verträge erfasst? Bearbeiten, Verträge, Einlesen: Vorschläge prüfen und übernehmen.
+16. Dokumente aufnehmen: Bearbeiten, Unterlagen, Aufnehmen. Bei jedem die Art prüfen (Vertrag, Steuerbeleg, Persönlich)
+    und "Dokumente aufnehmen" drücken. Verträge und Belege stehen danach auch bei ihrer Position.
 
 F. iPad (erst wenn am PC alles einen Haken hat)
 17. Adresse aus Schritt 7 in Safari öffnen. Teilen, Zum Home-Bildschirm.
@@ -42,12 +47,26 @@ F. iPad (erst wenn am PC alles einen Haken hat)
 
 G. Absichern
 19. Unter https://account.microsoft.com/security die Prüfung in zwei Schritten einschalten.
+    Nur dann verlangt Microsoft am iPad wirklich den zweiten Faktor. Das Programm kann diese Einstellung nicht prüfen.
 20. Programm-Passwort: lang und nirgends sonst verwendet. Ändern unter Einstellungen, Sicherheit.
+
+JEDER WEITERE START
+ Schritt 1, Tresor öffnen:      PC: Persönlichen Tresor entsperren. Das Programm prüft, ob der Ordner darin erreichbar ist.
+                                iPad: bei Microsoft anmelden. Gilt nur für diese Sitzung.
+ Schritt 2, Programm-Passwort:  Das Feld erscheint erst, wenn Schritt 1 erfüllt ist.
+ Tresor am PC nicht erreichbar: "Stattdessen mit Microsoft bestätigen".
+
+BUDGET UND IST
+ Bearbeiten, Budget und IST, Monat wählen, bezahlten Betrag eintragen oder "Wie geplant" drücken.
+ "Budget festhalten" speichert den Plan als Vergleich, auch wenn du den Zahlungsplan später änderst.
+
+Einzelne Dokumente nimmst du jederzeit unter Unterlagen, Aufnehmen, "Dateien wählen" auf, auch am iPad. Jedes Dokument wird einmal verschlüsselt gespeichert.
 
 Danach nur noch mit dieser Ausgabe arbeiten. Deine PDF bleiben im Tresor, neue legst du wie bisher dort ab und nimmst sie am PC auf.
 Neue Programmversion: auf GitHub alle Dateien ausser konfig.js ersetzen.
 
 Wenn Microsoft einen Fehler zeigt
+ AADSTS70002        Die Adresse steht unter "Web" statt "Single-page application". Schritt 12 wiederholen, einige Minuten warten.
  AADSTS50011        Die Redirect URI stimmt nicht genau. Adresse aus Schritt 7 mit Schrägstrich am Ende eintragen.
  AADSTS700016       Die ID ist falsch. Schritt 11 wiederholen.
  unauthorized_client  Der Kontotyp stimmt nicht. Es muss "Personal accounts only" sein.
